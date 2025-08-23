@@ -74,7 +74,7 @@ def parse_lines(blob: str) -> List[str]:
 # =========================================================
 def generate_ideas(niche: str, n: int = 5) -> List[str]:
     prompt = f"""
-You are an expert short-form content coach.
+You are an expert reel, tiktok, short form video content creator and teacher.
 
 Task: Generate {n} scroll-stopping, curiosity-driven short-form video ideas for the niche: "{niche}".
 
@@ -82,8 +82,7 @@ Rules:
 - <= 1 sentence per idea.
 - Be specific. Avoid generic fluff.
 - Use emotional triggers and open loops.
-- Keep language simple (12-year-old can understand).
-- No duplicate angles.
+- Keep language simple (12-year-old can understand,
 
 Output: A plain list of {n} distinct ideas.
 """
@@ -93,7 +92,7 @@ Output: A plain list of {n} distinct ideas.
 
 def generate_script(niche: str, idea: str) -> str:
     prompt = f"""
-You are a professional scriptwriter for viral YouTube Shorts/Reels/TikToks.
+You are a professional short video script writer for viral YouTube Shorts/Reels/TikToks.
 
 Niche: {niche}
 Chosen Video Idea: {idea}
@@ -103,7 +102,6 @@ Write a complete script using this structure and rules:
 Sections (exactly these headings):
 Hook:
 Intro:
-Body:
 CTA:
 
 SECTION RULES
@@ -112,20 +110,17 @@ SECTION RULES
 - Intro: set context, promise the value, create an open loop.
 - Body: deliver the core info with simple language, storytelling, examples, and (if relevant) stats.
   * Stay on-topic. Make it dense but clear. Avoid filler.
-- CTA: strictly <= 1 short sentence. Only one CTA: "subscribe" OR "watch the next video".
+- CTA: strictly <= 1 short sentence.".
 
 STYLE RULES
 - Human, conversational, empathetic, a bit playful.
 - Short sentences. No complex words. No "welcome back", "folks", "embarking".
 - Write so a 12-year-old understands.
 - Engagement over formality.
+- Remember most of these people are recording front facing or mobile videos at home stationary so guide them on at home setups
 
 Output exactly with the headings:
-Hook:
-Intro:
-Body:
-CTA:
-"""
+Shot 1 - shot 2 - shot 3 """
     return prompt_gemini(prompt)
 
 def generate_shot_advice(script_text: str) -> str:
@@ -137,9 +132,9 @@ SCRIPT:
 
 OUTPUT FORMAT (use these exact headings):
 Scene Plan:
-- Scene 1 [Hook]: <camera framing + movement + composition + background + lighting + performance tip>
-- Scene 2 [Intro]: <...>
-- Scene 3 [Body]: <...>
+- Scene 1 [Hook]: <camera framing + movement/action (eg.open a jar of candy while reading line 1 to connect to the theme of sugar being bad) + composition + background + lighting + performance tip>
+- Scene 2 [Line 1]: <...>
+- Scene 3 [Line 2]: <...>
 - Scene 4 [CTA]: <...>
 
 General Tips:
